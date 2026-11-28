@@ -230,6 +230,58 @@ describe('catalog', () => {
   });
 });
 
+describe('customers', () => {
+  let customerId = '';
+  const pib = '100000016';
+
+  it('validates customer data by type', async () => {
+    const noName = await http.post('/api/customers').set(auth()).send({ type: 'INDIVIDUAL', firstName: 'Petar' });
+    expect(noName.body.message).toBe('customers.nameRequired');
+    const badPib = await http.post('/api/customers').set(auth()).send({ type: 'BUSINESS', companyName: 'Firma doo', pib: '100000009' });
+    expect(badPib.body.message).toBe('validation.pibChecksum');
+    const badEmail = await http.post('/api/customers').set(auth()).send({ type: 'INDIVIDUAL', firstName: 'A', lastName: 'B', email: 'nije-email' });
+    expect(badEmail.status).toBe(400);
+  });
+
+  it('creates, searches and updates a customer', async () => {
+    const created = await http.post('/api/customers').set(auth()).send({ type: 'INDIVIDUAL', firstName: 'Jovana', lastName: `Test${RUN}`, phone: '+381 64 123 4567', city: 'Padina', marketingConsent: true });
+    expect(created.status).toBe(201);
+    customerId = created.body.id;
+
+    const found = await http.get('/api/customers').query({ search: `Jovana Test${RUN}` }).set(auth());
+    expect(found.body.items.map((c: { id: string }) => c.id)).toContain(customerId);
+
+    const updated = await http.patch(`/api/customers/${customerId}`).set(auth()).send({ type: 'INDIVIDUAL', firstName: 'Jovana', lastName: `Test${RUN}`, email: 'JOVANA@example.com' });
+    expect(updated.body.email).toBe('jovana@example.com');
+
+    const detail = await http.get(`/api/customers/${customerId}`).set(auth());
+    expect(detail.body.stats.purchases).toBe(0);
+    expect(detail.body.sales).toEqual([]);
+    const viewed = await prisma.auditLog.count({ where: { entityId: customerId, action: 'customer.view' } });
+    expect(viewed).toBeGreaterThan(0);
+  });
+
+  it('enforces unique PIB for business customers', async () => {
+    // Clean leftovers from previous runs so the PIB is free.
+    await prisma.customer.updateMany({ where: { pib, deletedAt: null }, data: { deletedAt: new Date() } });
+    const body = { type: 'BUSINESS', companyName: `Firma ${RUN} doo`, pib };
+    expect((await http.post('/api/customers').set(auth()).send(body)).status).toBe(201);
+    expect((await http.post('/api/customers').set(auth()).send(body)).body.message).toBe('customers.pibExists');
+  });
+
+  it('anonymises personal data on deletion, including audit snapshots', async () => {
+    await http.delete(`/api/customers/${customerId}`).set(auth()).expect(204);
+    const row = await prisma.customer.findUniqueOrThrow({ where: { id: customerId } });
+    expect(row.deletedAt).not.toBeNull();
+    expect(row.phone).toBeNull();
+    expect(row.email).toBeNull();
+    expect(row.lastName).toBe('[obrisano]');
+    const snapshots = await prisma.auditLog.findMany({ where: { entityId: customerId } });
+    expect(JSON.stringify(snapshots)).not.toContain('123 4567');
+    expect((await http.get(`/api/customers/${customerId}`).set(auth())).status).toBe(404);
+  });
+});
+
 describe('dashboard', () => {
   it('returns live figures computed from the database', async () => {
     const summary = await http.get('/api/dashboard/summary').set(auth());

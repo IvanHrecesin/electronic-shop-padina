@@ -8,6 +8,8 @@ import { NAVIGATION } from './layouts/navigation';
 import { LoginPage } from './modules/auth/LoginPage';
 import { BrandsPage } from './modules/brands/BrandsPage';
 import { CategoriesPage } from './modules/categories/CategoriesPage';
+import { CustomerDetailPage } from './modules/customers/CustomerDetailPage';
+import { CustomersPage } from './modules/customers/CustomersPage';
 import { DashboardPage } from './modules/dashboard/DashboardPage';
 import { ForbiddenPage, NotFoundPage } from './modules/errors/ErrorPages';
 import { PlannedModulePage } from './modules/planned/PlannedModulePage';
@@ -75,6 +77,8 @@ export function App() {
           <Route path="products/:id/edit" element={<Guard any={['products.update']}><ProductFormPage /></Guard>} />
           <Route path="categories" element={<Guard any={['products.view']}><CategoriesPage /></Guard>} />
           <Route path="brands" element={<Guard any={['products.view']}><BrandsPage /></Guard>} />
+          <Route path="customers" element={<Guard any={['customers.view']}><CustomersPage /></Guard>} />
+          <Route path="customers/:id" element={<Guard any={['customers.view']}><CustomerDetailPage /></Guard>} />
           <Route path="settings" element={<SettingsPage />} />
           {planned.map((item) => (
             <Route key={item.key} path={item.path.slice(1)} element={<Guard any={item.permissions}><PlannedModulePage item={item} /></Guard>} />

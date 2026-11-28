@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { Public } from './common/auth-user';
 import { SequenceModule } from './common/sequence.service';
 import { CompanyController } from './company/company.controller';
+import { CustomersModule } from './customers/customers.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { PrismaModule, PrismaService } from './prisma/prisma.service';
 import { ProductsModule } from './products/products.module';
@@ -34,6 +35,7 @@ class HealthController {
     UsersModule,
     DashboardModule,
     ProductsModule,
+    CustomersModule,
   ],
   controllers: [HealthController, CompanyController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

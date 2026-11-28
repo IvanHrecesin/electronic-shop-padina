@@ -1,6 +1,111 @@
 {
-    "title":  "Kupci",
-    "individual":  "Fizičko lice",
-    "business":  "Pravno lice",
-    "pib":  "PIB"
+  "title": "Kupci",
+  "subtitle": "Fizička i pravna lica, istorija kupovina, garancije, isporuke i servis.",
+  "actions": { "new": "Novi kupac" },
+  "filters": {
+    "search": "Ime, firma, telefon, e-mail, PIB ili mesto",
+    "allTypes": "Svi kupci"
+  },
+  "type": {
+    "INDIVIDUAL": "Fizičko lice",
+    "BUSINESS": "Pravno lice"
+  },
+  "fields": {
+    "type": "Vrsta kupca",
+    "name": "Kupac",
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "companyName": "Naziv firme",
+    "pib": "PIB",
+    "registrationNumber": "Matični broj",
+    "contactPerson": "Kontakt osoba – ime",
+    "contactLastName": "Kontakt osoba – prezime",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "address": "Adresa",
+    "city": "Mesto",
+    "postalCode": "Poštanski broj",
+    "notes": "Napomena",
+    "marketingConsent": "Kupac je dao saglasnost za marketinška obaveštenja",
+    "purchases": "Kupovine",
+    "createdAt": "Kupac od"
+  },
+  "empty": {
+    "title": "Još nema kupaca",
+    "text": "Dodajte kupca ili ga kreirajte direktno na kasi.",
+    "filtered": "Nijedan kupac ne odgovara pretrazi"
+  },
+  "form": {
+    "newTitle": "Novi kupac",
+    "editTitle": "Izmena kupca",
+    "privacy": "Unosite samo podatke potrebne za prodaju, isporuku, garanciju i servis (Zakon o zaštiti podataka o ličnosti).",
+    "addressHint": "Potrebno za isporuku velikih aparata."
+  },
+  "validation": {
+    "pib": "PIB nije ispravan (9 cifara, kontrolna cifra)",
+    "registrationNumber": "Matični broj ima 8 cifara",
+    "phone": "Neispravan broj telefona"
+  },
+  "messages": {
+    "created": "Kupac je dodat",
+    "updated": "Podaci kupca su sačuvani",
+    "deleted": "Lični podaci kupca su obrisani",
+    "notFound": "Kupac nije pronađen",
+    "deleteTitle": "Brisanje podataka kupca",
+    "deleteText": "Lični podaci kupca „{{name}}” biće trajno uklonjeni (pravo na brisanje). Računi i garancije koje zakon nalaže da se čuvaju ostaju sačuvani bez ličnih podataka. Radnja se ne može poništiti."
+  },
+  "detail": {
+    "contact": "Kontakt",
+    "consentYes": "Saglasnost za marketing: data",
+    "consentNo": "Saglasnost za marketing: nije data",
+    "purchases": "Broj kupovina",
+    "purchaseTotal": "Ukupno kupljeno",
+    "activeWarranties": "Aktivne garancije",
+    "refunds": "Povrati"
+  },
+  "tabs": {
+    "sales": "Kupovine",
+    "products": "Kupljeni uređaji",
+    "warranties": "Garancije",
+    "deliveries": "Isporuke",
+    "service": "Servis",
+    "refunds": "Povrati",
+    "empty": {
+      "sales": "Nema kupovina",
+      "products": "Nema evidentiranih uređaja",
+      "warranties": "Nema garancija",
+      "deliveries": "Nema isporuka",
+      "service": "Nema servisnih zahteva",
+      "refunds": "Nema povrata"
+    },
+    "emptyHint": {
+      "sales": "Kupovine se beleže kada se kupac izabere na kasi.",
+      "products": "Uređaji sa serijskim brojem povezuju se sa kupcem pri prodaji.",
+      "warranties": "Garancije se registruju pri prodaji.",
+      "deliveries": "Isporuke se kreiraju iz prodaje.",
+      "service": "Servisni zahtevi se otvaraju u modulu Servis.",
+      "refunds": "Povrati se evidentiraju kroz refundacioni račun."
+    }
+  },
+  "table": {
+    "number": "Broj",
+    "date": "Datum",
+    "status": "Status",
+    "items": "Stavke",
+    "payment": "Plaćanje",
+    "total": "Ukupno",
+    "product": "Proizvod",
+    "serial": "Serijski broj",
+    "saleDate": "Datum prodaje",
+    "warrantyEnd": "Garancija do",
+    "validity": "Važi",
+    "scheduled": "Zakazano",
+    "fault": "Opis kvara"
+  },
+  "warrantyStatus": {
+    "ACTIVE": "Aktivna",
+    "EXPIRED": "Istekla",
+    "CLAIMED": "Reklamirana",
+    "VOID": "Poništena"
+  }
 }
