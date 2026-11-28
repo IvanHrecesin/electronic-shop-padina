@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/), verzionisanje: [SemVer]
 
 ## [Unreleased]
 
+### Added – Zalihe i nabavka (iz faze 5)
+- Dobavljači: PIB sa kontrolnom cifrom, rok plaćanja, tekući račun, istorija nabavki i automatski cenovnik dobavljača.
+- Prijem robe: nacrt → knjiženje. Skeniranje barkoda dodaje stavku, a serijski broj se unosi za svaki komad. Knjiženje je jedna transakcija sa zaključavanjem zaliha, ne može se izvršiti dvaput, a neuspeh ne ostavlja nikakve tragove.
+- Obračun nabavne vrednosti po ponderisanom proseku, ažuriranje nabavne cene i istorije cena, rabat po stavci.
+- Zalihe po magacinima sa vrednošću i kartica kretanja (po jedan red za svaki uređaj sa serijskim brojem).
+- Serijski brojevi: statusi, pretraga i skeniranje, istorija uređaja od prijema; isti uređaj ne može biti primljen dvaput.
+
+### Changed
+- FIFO metoda je onemogućena dok ne bude implementirana (API je odbija).
+- Nest build bez `incremental` režima (sprečava nepotpun `dist`).
+
 ### Added – Faza 3 (u toku)
 - Kupci: fizička i pravna lica (PIB sa kontrolnom cifrom, jedinstven po firmi), pretraga po imenu i prezimenu, firmi, telefonu, e-mailu, PIB-u i mestu, profil sa istorijom kupovina, uređaja, garancija, isporuka, servisa i povrata.
 - Zaštita podataka o ličnosti: svaki pregled profila kupca se beleži, a brisanje anonimizuje lične podatke i u ranijim audit zapisima, dok se zakonski obavezni dokumenti zadržavaju.

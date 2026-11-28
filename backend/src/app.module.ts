@@ -8,6 +8,8 @@ import { SequenceModule } from './common/sequence.service';
 import { CompanyController } from './company/company.controller';
 import { CustomersModule } from './customers/customers.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { InventoryModule } from './inventory/inventory.module';
+import { SuppliersModule } from './suppliers/suppliers.module';
 import { PrismaModule, PrismaService } from './prisma/prisma.service';
 import { ProductsModule } from './products/products.module';
 import { UsersModule } from './users/users.controller';
@@ -36,6 +38,8 @@ class HealthController {
     DashboardModule,
     ProductsModule,
     CustomersModule,
+    SuppliersModule,
+    InventoryModule,
   ],
   controllers: [HealthController, CompanyController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

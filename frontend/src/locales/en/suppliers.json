@@ -1,0 +1,54 @@
+{
+  "title": "Suppliers",
+  "subtitle": "Distributors and manufacturers you purchase goods from.",
+  "actions": { "new": "New supplier", "newReceipt": "New goods receipt" },
+  "search": "Name, PIB, contact person or city",
+  "showInactive": "Show inactive",
+  "inactive": "Inactive",
+  "empty": { "title": "No suppliers yet", "text": "Add a supplier before the first goods receipt.", "filtered": "No supplier matches the search" },
+  "fields": {
+    "name": "Name",
+    "pib": "Tax ID (PIB)",
+    "registrationNumber": "Registration number",
+    "contactPerson": "Contact person",
+    "phone": "Phone",
+    "email": "E-mail",
+    "address": "Address",
+    "city": "City",
+    "bankAccount": "Bank account",
+    "paymentTermsDays": "Payment terms (days)",
+    "notes": "Notes",
+    "isActive": "Active supplier"
+  },
+  "table": {
+    "receipts": "Receipts",
+    "purchaseTotal": "Total purchases",
+    "lastReceipt": "Last receipt",
+    "number": "Number",
+    "date": "Date",
+    "invoice": "Invoice",
+    "warehouse": "Warehouse",
+    "status": "Status",
+    "total": "Net value",
+    "product": "Product",
+    "lastPrice": "Last price",
+    "updated": "Updated"
+  },
+  "detail": {
+    "contact": "Contact & payment",
+    "receipts": "Posted receipts",
+    "tabs": { "receipts": "Purchase history", "products": "Products & prices" },
+    "noReceipts": "No receipts from this supplier",
+    "noProducts": "No products",
+    "noProductsText": "The supplier price list fills in automatically when receipts are posted."
+  },
+  "form": { "newTitle": "New supplier", "editTitle": "Edit supplier" },
+  "validation": { "bankAccount": "Format: 123-1234567890123-12" },
+  "messages": {
+    "saved": "Supplier saved",
+    "deleted": "Supplier deleted",
+    "notFound": "Supplier not found",
+    "deleteTitle": "Delete supplier",
+    "deleteText": "“{{name}}” will be removed from the list. Purchase history is preserved."
+  }
+}

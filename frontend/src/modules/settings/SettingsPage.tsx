@@ -200,7 +200,7 @@ function GeneralTab() {
         <Field label={t('general.costingMethod')} htmlFor="g-cost" hint={t('general.costingHint')}>
           <Select id="g-cost" value={form.costingMethod} onChange={(e) => setForm({ ...form, costingMethod: e.target.value })}>
             <option value="WEIGHTED_AVERAGE">{t('general.costing.WEIGHTED_AVERAGE')}</option>
-            <option value="FIFO">{t('general.costing.FIFO')}</option>
+            <option value="FIFO" disabled>{t('general.costing.FIFO')}</option>
           </Select>
         </Field>
         <Field label={t('general.defaultWarranty')} htmlFor="g-war" hint={t('general.warrantyHint')}>

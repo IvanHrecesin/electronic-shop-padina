@@ -162,7 +162,8 @@
       "pibChecksum": "PIB nema ispravnu kontrolnu cifru.",
       "registrationNumber": "Matični broj ima tačno 8 cifara.",
       "phone": "Neispravan broj telefona.",
-      "email": "Neispravna e-mail adresa."
+      "email": "Neispravna e-mail adresa.",
+      "bankAccount": "Neispravan broj tekućeg računa."
     },
     "products": {
       "notFound": "Proizvod ne postoji.",
@@ -195,7 +196,24 @@
       "hasActiveProducts": "Brend ima aktivne proizvode."
     },
     "suppliers": {
-      "notFound": "Dobavljač ne postoji."
+      "notFound": "Dobavljač ne postoji.",
+      "pibExists": "Dobavljač sa ovim PIB-om već postoji.",
+      "hasDraftDocuments": "Dobavljač ima nacrte prijemnica. Proknjižite ih ili otkažite."
+    },
+    "settings": {
+      "costingNotSupported": "Izabrana metoda obračuna još nije dostupna."
+    },
+    "goodsReceipts": {
+      "notFound": "Prijemnica ne postoji.",
+      "notDraft": "Prijemnica je već proknjižena ili otkazana.",
+      "warehouseInactive": "Magacin ne postoji ili nije aktivan.",
+      "serialCountMismatch": "Broj serijskih brojeva ne odgovara količini:",
+      "serialsNotTracked": "Ovaj proizvod se ne prati po serijskim brojevima."
+    },
+    "serials": {
+      "notFound": "Serijski broj ne postoji.",
+      "exists": "Ovi serijski brojevi već postoje u sistemu:",
+      "duplicateInDocument": "Serijski broj je unet više puta:"
     },
     "customers": {
       "notFound": "Kupac ne postoji.",

@@ -12,6 +12,12 @@ import { CustomerDetailPage } from './modules/customers/CustomerDetailPage';
 import { CustomersPage } from './modules/customers/CustomersPage';
 import { DashboardPage } from './modules/dashboard/DashboardPage';
 import { ForbiddenPage, NotFoundPage } from './modules/errors/ErrorPages';
+import { GoodsReceiptDetailPage } from './modules/inventory/GoodsReceiptDetailPage';
+import { GoodsReceiptFormPage } from './modules/inventory/GoodsReceiptFormPage';
+import { GoodsReceiptsPage } from './modules/inventory/GoodsReceiptsPage';
+import { InventoryPage } from './modules/inventory/InventoryPage';
+import { SerialsPage } from './modules/inventory/SerialsPage';
+import { SupplierDetailPage, SuppliersPage } from './modules/suppliers/SuppliersPage';
 import { PlannedModulePage } from './modules/planned/PlannedModulePage';
 import { ProductComparePage } from './modules/products/ProductComparePage';
 import { ProductDetailPage } from './modules/products/ProductDetailPage';
@@ -79,6 +85,14 @@ export function App() {
           <Route path="brands" element={<Guard any={['products.view']}><BrandsPage /></Guard>} />
           <Route path="customers" element={<Guard any={['customers.view']}><CustomersPage /></Guard>} />
           <Route path="customers/:id" element={<Guard any={['customers.view']}><CustomerDetailPage /></Guard>} />
+          <Route path="suppliers" element={<Guard any={['suppliers.view']}><SuppliersPage /></Guard>} />
+          <Route path="suppliers/:id" element={<Guard any={['suppliers.view']}><SupplierDetailPage /></Guard>} />
+          <Route path="purchases" element={<Guard any={['inventory.view']}><GoodsReceiptsPage /></Guard>} />
+          <Route path="purchases/new" element={<Guard any={['inventory.receive']}><GoodsReceiptFormPage /></Guard>} />
+          <Route path="purchases/:id" element={<Guard any={['inventory.view']}><GoodsReceiptDetailPage /></Guard>} />
+          <Route path="purchases/:id/edit" element={<Guard any={['inventory.receive']}><GoodsReceiptFormPage /></Guard>} />
+          <Route path="inventory" element={<Guard any={['inventory.view']}><InventoryPage /></Guard>} />
+          <Route path="serials" element={<Guard any={['serials.view']}><SerialsPage /></Guard>} />
           <Route path="settings" element={<SettingsPage />} />
           {planned.map((item) => (
             <Route key={item.key} path={item.path.slice(1)} element={<Guard any={item.permissions}><PlannedModulePage item={item} /></Guard>} />

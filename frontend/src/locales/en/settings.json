@@ -43,7 +43,7 @@
     "costingHint": "Used for goods receipts and profit calculation.",
     "costing": {
       "WEIGHTED_AVERAGE": "Weighted average cost",
-      "FIFO": "FIFO"
+      "FIFO": "FIFO (not available yet)"
     },
     "defaultWarranty": "Default warranty period (months)",
     "warrantyHint": "Optional. Enter only based on applicable warranty terms.",

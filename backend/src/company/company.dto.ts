@@ -37,7 +37,8 @@ export class UpdateCompanyDto {
 
 export class UpdateSettingsDto {
   @IsOptional() @IsIn(['sr', 'en']) defaultLanguage?: string;
-  @IsOptional() @IsEnum(CostingMethod) costingMethod?: CostingMethod;
+  /** Only weighted average costing is implemented; FIFO is reserved for a later phase. */
+  @IsOptional() @IsEnum(CostingMethod) @IsIn([CostingMethod.WEIGHTED_AVERAGE], { message: 'settings.costingNotSupported' }) costingMethod?: CostingMethod;
   @IsOptional() @ValidateIf((_, v) => v !== null) @Type(() => Number) @IsInt() @Min(0) @Max(240) defaultWarrantyMonths?: number | null;
   @IsOptional() @IsBoolean() lowStockAlertsEnabled?: boolean;
   @IsOptional() @Type(() => Number) @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) @Max(100) maxDiscountPercent?: number;
