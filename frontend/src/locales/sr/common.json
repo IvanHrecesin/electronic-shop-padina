@@ -157,7 +157,12 @@
       "imageType": "Dozvoljene su samo JPG, PNG i WEBP slike.",
       "fileRequired": "Izaberite datoteku.",
       "eanChecksum": "Barkod nema ispravnu kontrolnu cifru.",
-      "passwordWeak": "Lozinka mora imati najmanje 10 karaktera, veliko i malo slovo i broj."
+      "passwordWeak": "Lozinka mora imati najmanje 10 karaktera, veliko i malo slovo i broj.",
+      "pib": "PIB ima tačno 9 cifara.",
+      "pibChecksum": "PIB nema ispravnu kontrolnu cifru.",
+      "registrationNumber": "Matični broj ima tačno 8 cifara.",
+      "phone": "Neispravan broj telefona.",
+      "email": "Neispravna e-mail adresa."
     },
     "products": {
       "notFound": "Proizvod ne postoji.",
@@ -191,6 +196,14 @@
     },
     "suppliers": {
       "notFound": "Dobavljač ne postoji."
+    },
+    "customers": {
+      "notFound": "Kupac ne postoji.",
+      "nameRequired": "Za fizičko lice unesite ime i prezime.",
+      "companyRequired": "Unesite naziv firme.",
+      "pibRequired": "Za pravno lice PIB je obavezan.",
+      "pibExists": "Kupac sa ovim PIB-om već postoji.",
+      "hasOpenDocuments": "Kupac ima otvorene isporuke ili servisne zahteve."
     },
     "users": {
       "cannotDisableSelf": "Ne možete deaktivirati sopstveni nalog.",

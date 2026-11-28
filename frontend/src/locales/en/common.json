@@ -157,7 +157,12 @@
       "imageType": "Only JPG, PNG and WEBP images are allowed.",
       "fileRequired": "Choose a file.",
       "eanChecksum": "The barcode has an invalid check digit.",
-      "passwordWeak": "The password needs at least 10 characters, upper and lower case letters and a digit."
+      "passwordWeak": "The password needs at least 10 characters, upper and lower case letters and a digit.",
+      "pib": "The PIB has exactly 9 digits.",
+      "pibChecksum": "The PIB has an invalid check digit.",
+      "registrationNumber": "The registration number has exactly 8 digits.",
+      "phone": "Invalid phone number.",
+      "email": "Invalid e-mail address."
     },
     "products": {
       "notFound": "Product does not exist.",
@@ -191,6 +196,14 @@
     },
     "suppliers": {
       "notFound": "Supplier does not exist."
+    },
+    "customers": {
+      "notFound": "Customer does not exist.",
+      "nameRequired": "Enter first and last name for an individual.",
+      "companyRequired": "Enter the company name.",
+      "pibRequired": "A PIB is required for a business customer.",
+      "pibExists": "A customer with this PIB already exists.",
+      "hasOpenDocuments": "The customer has open deliveries or service requests."
     },
     "users": {
       "cannotDisableSelf": "You cannot disable your own account.",

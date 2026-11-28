@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { isValidGtin, parseDecimal } from './validation';
+import { isValidGtin, isValidPib, parseDecimal } from './validation';
+
+describe('isValidPib', () => {
+  it('matches the backend MOD 11,10 rule', () => {
+    expect(isValidPib('100000008')).toBe(true);
+    expect(isValidPib('100000016')).toBe(true);
+    expect(isValidPib('100000009')).toBe(false);
+    expect(isValidPib('12345678')).toBe(false);
+  });
+});
 
 describe('isValidGtin', () => {
   it('validates check digits', () => {

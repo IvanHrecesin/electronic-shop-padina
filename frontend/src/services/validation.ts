@@ -7,6 +7,18 @@ export function isValidGtin(code: string): boolean {
   return (10 - (sum % 10)) % 10 === check;
 }
 
+/** Serbian PIB: 9 digits with ISO 7064 MOD 11,10 check digit - mirrors the backend validator. */
+export function isValidPib(pib: string): boolean {
+  if (!/^\d{9}$/.test(pib)) return false;
+  let product = 10;
+  for (let i = 0; i < 8; i++) {
+    let sum = (Number(pib[i]) + product) % 10;
+    if (sum === 0) sum = 10;
+    product = (2 * sum) % 11;
+  }
+  return (11 - product) % 10 === Number(pib[8]);
+}
+
 /** Parses "1.234,56" or "1234.56" into a number; empty -> null; invalid -> NaN. */
 export function parseDecimal(input: string | number | null | undefined): number | null {
   if (input === null || input === undefined) return null;

@@ -10,7 +10,7 @@ Profesionalni maloprodajni **POS + ERP + fiskalni** sistem za prodavnicu bele te
 |---|---|---|
 | 1 | Arhitektura, baza (svi modeli), autentifikacija, RBAC, layout, sr/en, dashboard | ✅ završeno |
 | 2 | Katalog: proizvodi, kategorije, brendovi, specifikacije po kategoriji, slike, barkod, deklaracije, poređenje | ✅ završeno |
-| 3 | POS, korpa, plaćanja, popusti, kupci, istorija prodaje | ⏳ sledeće |
+| 3 | POS, korpa, plaćanja, popusti, kupci, istorija prodaje | 🔄 kupci završeni, kasa u toku |
 | 4 | Fiskalizacija (adapter za odobreni PFR) | planirano |
 | 5 | Zalihe, magacini, serijski brojevi, nabavka, prijem robe | planirano |
 | 6 | Garancije i servis | planirano |

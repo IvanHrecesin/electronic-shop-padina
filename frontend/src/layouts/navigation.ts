@@ -48,7 +48,7 @@ export const NAVIGATION: NavItem[] = [
   { key: 'purchases', path: '/purchases', icon: Factory, permissions: ['purchases.view'], phase: 5, group: 'stock' },
   { key: 'suppliers', path: '/suppliers', icon: Users, permissions: ['suppliers.view'], phase: 5, group: 'stock' },
 
-  { key: 'customers', path: '/customers', icon: UserRound, permissions: ['customers.view'], phase: 3, group: 'after' },
+  { key: 'customers', path: '/customers', icon: UserRound, permissions: ['customers.view'], group: 'after' },
   { key: 'deliveries', path: '/deliveries', icon: Truck, permissions: ['deliveries.view'], phase: 7, group: 'after' },
   { key: 'warranties', path: '/warranties', icon: ShieldCheck, permissions: ['warranties.view'], phase: 6, group: 'after' },
   { key: 'service', path: '/service', icon: Wrench, permissions: ['service.view'], phase: 6, group: 'after' },

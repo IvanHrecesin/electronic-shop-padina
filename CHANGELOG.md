@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), verzionisanje: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added – Faza 3 (u toku)
+- Kupci: fizička i pravna lica (PIB sa kontrolnom cifrom, jedinstven po firmi), pretraga po imenu i prezimenu, firmi, telefonu, e-mailu, PIB-u i mestu, profil sa istorijom kupovina, uređaja, garancija, isporuka, servisa i povrata.
+- Zaštita podataka o ličnosti: svaki pregled profila kupca se beleži, a brisanje anonimizuje lične podatke i u ranijim audit zapisima, dok se zakonski obavezni dokumenti zadržavaju.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added – Faza 1 (osnova)

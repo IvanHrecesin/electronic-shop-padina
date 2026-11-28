@@ -1,6 +1,111 @@
 {
-    "title":  "Customers",
-    "individual":  "Individual",
-    "business":  "Business",
-    "pib":  "Tax ID (PIB)"
+  "title": "Customers",
+  "subtitle": "Individuals and businesses, purchase history, warranties, deliveries and service.",
+  "actions": { "new": "New customer" },
+  "filters": {
+    "search": "Name, company, phone, e-mail, PIB or city",
+    "allTypes": "All customers"
+  },
+  "type": {
+    "INDIVIDUAL": "Individual",
+    "BUSINESS": "Business"
+  },
+  "fields": {
+    "type": "Customer type",
+    "name": "Customer",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "companyName": "Company name",
+    "pib": "Tax ID (PIB)",
+    "registrationNumber": "Registration number",
+    "contactPerson": "Contact person – first name",
+    "contactLastName": "Contact person – last name",
+    "phone": "Phone",
+    "email": "E-mail",
+    "address": "Address",
+    "city": "City",
+    "postalCode": "Postal code",
+    "notes": "Notes",
+    "marketingConsent": "The customer consented to marketing communication",
+    "purchases": "Purchases",
+    "createdAt": "Customer since"
+  },
+  "empty": {
+    "title": "No customers yet",
+    "text": "Add a customer or create one directly at the POS.",
+    "filtered": "No customer matches the search"
+  },
+  "form": {
+    "newTitle": "New customer",
+    "editTitle": "Edit customer",
+    "privacy": "Enter only the data needed for sales, delivery, warranty and service (Personal Data Protection Law).",
+    "addressHint": "Required for large appliance delivery."
+  },
+  "validation": {
+    "pib": "Invalid PIB (9 digits, check digit)",
+    "registrationNumber": "The registration number has 8 digits",
+    "phone": "Invalid phone number"
+  },
+  "messages": {
+    "created": "Customer added",
+    "updated": "Customer details saved",
+    "deleted": "Customer personal data erased",
+    "notFound": "Customer not found",
+    "deleteTitle": "Erase customer data",
+    "deleteText": "The personal data of “{{name}}” will be permanently erased (right to erasure). Receipts and warranties that must be retained by law are kept without personal data. This cannot be undone."
+  },
+  "detail": {
+    "contact": "Contact",
+    "consentYes": "Marketing consent: given",
+    "consentNo": "Marketing consent: not given",
+    "purchases": "Purchases",
+    "purchaseTotal": "Total purchased",
+    "activeWarranties": "Active warranties",
+    "refunds": "Returns"
+  },
+  "tabs": {
+    "sales": "Purchases",
+    "products": "Purchased units",
+    "warranties": "Warranties",
+    "deliveries": "Deliveries",
+    "service": "Service",
+    "refunds": "Returns",
+    "empty": {
+      "sales": "No purchases",
+      "products": "No recorded units",
+      "warranties": "No warranties",
+      "deliveries": "No deliveries",
+      "service": "No service requests",
+      "refunds": "No returns"
+    },
+    "emptyHint": {
+      "sales": "Purchases are recorded when the customer is selected at the POS.",
+      "products": "Serial-numbered units are linked to the customer at sale.",
+      "warranties": "Warranties are registered at sale.",
+      "deliveries": "Deliveries are created from a sale.",
+      "service": "Service requests are opened in the Service module.",
+      "refunds": "Returns are recorded with a refund receipt."
+    }
+  },
+  "table": {
+    "number": "Number",
+    "date": "Date",
+    "status": "Status",
+    "items": "Items",
+    "payment": "Payment",
+    "total": "Total",
+    "product": "Product",
+    "serial": "Serial number",
+    "saleDate": "Sale date",
+    "warrantyEnd": "Warranty until",
+    "validity": "Valid",
+    "scheduled": "Scheduled",
+    "fault": "Fault description"
+  },
+  "warrantyStatus": {
+    "ACTIVE": "Active",
+    "EXPIRED": "Expired",
+    "CLAIMED": "Claimed",
+    "VOID": "Void"
+  }
 }
