@@ -6,7 +6,7 @@ const modules = import.meta.glob('./locales/*/*.json', { eager: true, import: 'd
 
 export const LANGUAGES = ['sr', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
-export const NAMESPACES = ['common', 'dashboard', 'pos', 'products', 'inventory', 'customers', 'warranties', 'deliveries', 'service', 'finance', 'reports', 'settings'] as const;
+export const NAMESPACES = ['common', 'dashboard', 'pos', 'products', 'inventory', 'customers', 'warranties', 'deliveries', 'service', 'finance', 'reports', 'settings', 'suppliers'] as const;
 
 const resources: Record<string, Record<string, Record<string, unknown>>> = {};
 for (const [path, data] of Object.entries(modules)) {

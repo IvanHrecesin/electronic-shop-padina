@@ -43,7 +43,7 @@
     "costingHint": "Koristi se pri prijemu robe i obračunu dobiti.",
     "costing": {
       "WEIGHTED_AVERAGE": "Prosečna ponderisana cena",
-      "FIFO": "FIFO"
+      "FIFO": "FIFO (još nije dostupno)"
     },
     "defaultWarranty": "Podrazumevani garantni rok (meseci)",
     "warrantyHint": "Opciono. Unosi se samo na osnovu važećih garantnih uslova.",

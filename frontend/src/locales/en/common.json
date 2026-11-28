@@ -162,7 +162,8 @@
       "pibChecksum": "The PIB has an invalid check digit.",
       "registrationNumber": "The registration number has exactly 8 digits.",
       "phone": "Invalid phone number.",
-      "email": "Invalid e-mail address."
+      "email": "Invalid e-mail address.",
+      "bankAccount": "Invalid bank account number."
     },
     "products": {
       "notFound": "Product does not exist.",
@@ -195,7 +196,24 @@
       "hasActiveProducts": "The brand has active products."
     },
     "suppliers": {
-      "notFound": "Supplier does not exist."
+      "notFound": "Supplier does not exist.",
+      "pibExists": "A supplier with this PIB already exists.",
+      "hasDraftDocuments": "The supplier has draft goods receipts. Post or cancel them first."
+    },
+    "settings": {
+      "costingNotSupported": "The selected costing method is not available yet."
+    },
+    "goodsReceipts": {
+      "notFound": "Goods receipt does not exist.",
+      "notDraft": "The goods receipt is already posted or cancelled.",
+      "warehouseInactive": "The warehouse does not exist or is inactive.",
+      "serialCountMismatch": "The number of serial numbers does not match the quantity:",
+      "serialsNotTracked": "This product is not tracked by serial number."
+    },
+    "serials": {
+      "notFound": "Serial number does not exist.",
+      "exists": "These serial numbers already exist in the system:",
+      "duplicateInDocument": "Serial number entered more than once:"
     },
     "customers": {
       "notFound": "Customer does not exist.",

@@ -282,6 +282,107 @@ describe('customers', () => {
   });
 });
 
+describe('suppliers and goods receipts', () => {
+  let supplierId = '';
+  let warehouseId = '';
+  let serialProduct = '';
+  let bulkProduct = '';
+
+  beforeAll(async () => {
+    warehouseId = (await http.get('/api/warehouses').set(auth())).body.find((w: { isDefault: boolean }) => w.isDefault).id;
+    const cats = (await http.get('/api/categories').set(auth())).body as { id: string; slug: string }[];
+    const tax = (await http.get('/api/tax-categories').set(auth())).body.find((t: { isDefault: boolean }) => t.isDefault).id;
+    const mk = async (name: string, prefix: string, trackSerial: boolean, slug: string) => {
+      const res = await http.post('/api/products').set(auth()).send({ name, sku: `${prefix}-${RUN}`, categoryId: cats.find((c) => c.slug === slug)!.id, taxCategoryId: tax, retailPrice: 69999, trackSerial, minStock: 1 });
+      expect(res.status).toBe(201);
+      return res.body.id as string;
+    };
+    serialProduct = await mk('Veš mašina GR test', 'WM', true, 'ves-masine');
+    bulkProduct = await mk('Toster test', 'TOS', false, 'mali-kuhinjski-aparati');
+  });
+
+  it('creates a supplier with a valid PIB', async () => {
+    await prisma.supplier.updateMany({ where: { pib: '100000024', deletedAt: null }, data: { deletedAt: new Date() } });
+    expect((await http.post('/api/suppliers').set(auth()).send({ name: 'Dobavljač', pib: '100000025' })).body.message).toBe('validation.pibChecksum');
+    const res = await http.post('/api/suppliers').set(auth()).send({ name: `Distributer ${RUN} doo`, pib: '100000024', paymentTermsDays: 30, email: 'NABAVKA@dist.rs' });
+    expect(res.status).toBe(201);
+    expect(res.body.email).toBe('nabavka@dist.rs');
+    supplierId = res.body.id;
+  });
+
+  it('requires one serial number per unit before posting', async () => {
+    const draft = await http.post('/api/goods-receipts').set(auth()).send({
+      supplierId, warehouseId, supplierInvoiceNumber: `F-${RUN}`,
+      items: [{ productId: serialProduct, quantity: 2, unitCost: 50000, discountPercent: 10, serialNumbers: [`sn-${RUN}-1`] }],
+    });
+    expect(draft.status).toBe(201);
+    expect(draft.body.number).toMatch(/^PRJ-\d{4}-\d{6}$/);
+    expect(draft.body.total).toBe('90000');
+    const fail = await http.post(`/api/goods-receipts/${draft.body.id}/post`).set(auth());
+    expect(fail.body.message).toBe('goodsReceipts.serialCountMismatch');
+    // Failed posting must leave nothing behind
+    expect((await http.get(`/api/goods-receipts/${draft.body.id}`).set(auth())).body.status).toBe('DRAFT');
+    expect(await prisma.stock.count({ where: { productId: serialProduct } })).toBe(0);
+
+    const dup = await http.patch(`/api/goods-receipts/${draft.body.id}`).set(auth()).send({ supplierId, warehouseId, items: [{ productId: serialProduct, quantity: 2, unitCost: 50000, serialNumbers: ['A1', 'a1'] }] });
+    expect(dup.body.message).toBe('serials.duplicateInDocument');
+
+    await http.patch(`/api/goods-receipts/${draft.body.id}`).set(auth()).send({
+      supplierId, warehouseId, supplierInvoiceNumber: `F-${RUN}`,
+      items: [{ productId: serialProduct, quantity: 2, unitCost: 50000, discountPercent: 10, serialNumbers: [`sn-${RUN}-1`, `SN-${RUN}-2`] }],
+    }).expect(200);
+    const posted = await http.post(`/api/goods-receipts/${draft.body.id}/post`).set(auth());
+    expect(posted.status).toBe(201);
+    expect(posted.body.status).toBe('POSTED');
+    expect(posted.body.items[0].serialNumbers.map((s: { serialNumber: string }) => s.serialNumber)).toEqual([`SN-${RUN}-1`, `SN-${RUN}-2`]);
+
+    // Posting twice is impossible
+    expect((await http.post(`/api/goods-receipts/${draft.body.id}/post`).set(auth())).body.message).toBe('goodsReceipts.notDraft');
+
+    const product = (await http.get(`/api/products/${serialProduct}`).set(auth())).body;
+    expect(product.quantity).toBe(2);
+    expect(product.purchasePrice).toBe('45000'); // net of 10% discount
+    expect(product.serialCounts.IN_STOCK).toBe(2);
+    expect(product.stockMovements).toHaveLength(2); // one ledger line per unit
+
+    // The same physical unit can never be received twice
+    const again = await http.post('/api/goods-receipts').set(auth()).send({ supplierId, warehouseId, items: [{ productId: serialProduct, quantity: 1, unitCost: 1, serialNumbers: [`SN-${RUN}-1`] }] });
+    expect((await http.post(`/api/goods-receipts/${again.body.id}/post`).set(auth())).body.message).toBe('serials.exists');
+    await http.post(`/api/goods-receipts/${again.body.id}/cancel`).set(auth()).expect(201);
+  });
+
+  it('values stock at weighted average cost across receipts', async () => {
+    for (const [qty, cost] of [[2, 4000], [3, 4500]]) {
+      const d = await http.post('/api/goods-receipts').set(auth()).send({ supplierId, warehouseId, items: [{ productId: bulkProduct, quantity: qty, unitCost: cost }] });
+      await http.post(`/api/goods-receipts/${d.body.id}/post`).set(auth()).expect(201);
+    }
+    const stock = await http.get('/api/inventory/stock').query({ search: `TOS-${RUN}` }).set(auth());
+    expect(stock.body.items[0].quantity).toBe(5);
+    expect(stock.body.items[0].averageCost).toBe('4300');
+    expect(stock.body.items[0].value).toBe('21500');
+    const movements = await http.get('/api/inventory/movements').query({ productId: bulkProduct }).set(auth());
+    expect(movements.body.items.map((m: { balanceAfter: number }) => m.balanceAfter)).toEqual([5, 2]);
+    const supplier = (await http.get(`/api/suppliers/${supplierId}`).set(auth())).body;
+    expect(supplier.stats.receipts).toBe(3);
+    expect(supplier.products.length).toBe(2);
+  });
+
+  it('finds serial units and their history', async () => {
+    const list = await http.get('/api/serial-numbers').query({ search: `sn-${RUN}` }).set(auth());
+    expect(list.body.total).toBe(2);
+    const unit = await http.get(`/api/serial-numbers/${list.body.items[0].id}`).set(auth());
+    expect(unit.body.status).toBe('IN_STOCK');
+    expect(unit.body.goodsReceiptItem.goodsReceipt.number).toMatch(/^PRJ-/);
+    expect(unit.body.movements).toHaveLength(1);
+    const lookup = await http.get('/api/products/lookup').query({ code: `SN-${RUN}-2` }).set(auth());
+    expect(lookup.body.matchedBy).toBe('serial');
+  });
+
+  it('refuses deleting a product that has stock', async () => {
+    expect((await http.delete(`/api/products/${bulkProduct}`).set(auth())).body.message).toBe('products.hasStock');
+  });
+});
+
 describe('dashboard', () => {
   it('returns live figures computed from the database', async () => {
     const summary = await http.get('/api/dashboard/summary').set(auth());

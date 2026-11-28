@@ -1,0 +1,54 @@
+{
+  "title": "Dobavljači",
+  "subtitle": "Distributeri i proizvođači od kojih nabavljate robu.",
+  "actions": { "new": "Novi dobavljač", "newReceipt": "Nova prijemnica" },
+  "search": "Naziv, PIB, kontakt osoba ili mesto",
+  "showInactive": "Prikaži neaktivne",
+  "inactive": "Neaktivan",
+  "empty": { "title": "Još nema dobavljača", "text": "Dodajte dobavljača pre prvog prijema robe.", "filtered": "Nijedan dobavljač ne odgovara pretrazi" },
+  "fields": {
+    "name": "Naziv",
+    "pib": "PIB",
+    "registrationNumber": "Matični broj",
+    "contactPerson": "Kontakt osoba",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "address": "Adresa",
+    "city": "Mesto",
+    "bankAccount": "Tekući račun",
+    "paymentTermsDays": "Rok plaćanja (dana)",
+    "notes": "Napomena",
+    "isActive": "Aktivan dobavljač"
+  },
+  "table": {
+    "receipts": "Prijemnice",
+    "purchaseTotal": "Ukupna nabavka",
+    "lastReceipt": "Poslednji prijem",
+    "number": "Broj",
+    "date": "Datum",
+    "invoice": "Faktura",
+    "warehouse": "Magacin",
+    "status": "Status",
+    "total": "Neto vrednost",
+    "product": "Proizvod",
+    "lastPrice": "Poslednja cena",
+    "updated": "Ažurirano"
+  },
+  "detail": {
+    "contact": "Kontakt i plaćanje",
+    "receipts": "Proknjižene prijemnice",
+    "tabs": { "receipts": "Istorija nabavki", "products": "Proizvodi i cene" },
+    "noReceipts": "Nema prijemnica od ovog dobavljača",
+    "noProducts": "Nema proizvoda",
+    "noProductsText": "Cenovnik dobavljača se popunjava automatski pri knjiženju prijemnica."
+  },
+  "form": { "newTitle": "Novi dobavljač", "editTitle": "Izmena dobavljača" },
+  "validation": { "bankAccount": "Format: 123-1234567890123-12" },
+  "messages": {
+    "saved": "Dobavljač je sačuvan",
+    "deleted": "Dobavljač je obrisan",
+    "notFound": "Dobavljač nije pronađen",
+    "deleteTitle": "Brisanje dobavljača",
+    "deleteText": "Dobavljač „{{name}}” biće uklonjen iz liste. Istorija nabavki ostaje sačuvana."
+  }
+}

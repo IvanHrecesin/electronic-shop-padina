@@ -1124,6 +1124,9 @@ model GoodsReceiptItem {
   unitCost            Decimal @db.Decimal(14, 4)
   discountPercent     Decimal @default(0) @db.Decimal(5, 2)
   lineTotal           Decimal @db.Decimal(14, 2)
+  /// Serial numbers entered while the receipt is a draft. SerialNumber rows are
+  /// created only when the receipt is posted (units physically enter stock).
+  pendingSerials      String[] @default([])
 
   goodsReceipt      GoodsReceipt       @relation(fields: [goodsReceiptId], references: [id], onDelete: Cascade)
   purchaseOrderItem PurchaseOrderItem? @relation(fields: [purchaseOrderItemId], references: [id], onDelete: SetNull)

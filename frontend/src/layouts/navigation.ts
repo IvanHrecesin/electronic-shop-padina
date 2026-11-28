@@ -43,10 +43,10 @@ export const NAVIGATION: NavItem[] = [
   { key: 'categories', path: '/categories', icon: FolderTree, permissions: ['products.view'], group: 'catalog' },
   { key: 'brands', path: '/brands', icon: Tags, permissions: ['products.view'], group: 'catalog' },
 
-  { key: 'inventory', path: '/inventory', icon: Boxes, permissions: ['inventory.view'], phase: 5, group: 'stock' },
-  { key: 'serials', path: '/serials', icon: ScanBarcode, permissions: ['serials.view'], phase: 5, group: 'stock' },
-  { key: 'purchases', path: '/purchases', icon: Factory, permissions: ['purchases.view'], phase: 5, group: 'stock' },
-  { key: 'suppliers', path: '/suppliers', icon: Users, permissions: ['suppliers.view'], phase: 5, group: 'stock' },
+  { key: 'inventory', path: '/inventory', icon: Boxes, permissions: ['inventory.view'], group: 'stock' },
+  { key: 'serials', path: '/serials', icon: ScanBarcode, permissions: ['serials.view'], group: 'stock' },
+  { key: 'purchases', path: '/purchases', icon: Factory, permissions: ['inventory.view'], group: 'stock' },
+  { key: 'suppliers', path: '/suppliers', icon: Users, permissions: ['suppliers.view'], group: 'stock' },
 
   { key: 'customers', path: '/customers', icon: UserRound, permissions: ['customers.view'], group: 'after' },
   { key: 'deliveries', path: '/deliveries', icon: Truck, permissions: ['deliveries.view'], phase: 7, group: 'after' },
