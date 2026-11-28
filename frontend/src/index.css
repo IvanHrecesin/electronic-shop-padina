@@ -1,0 +1,64 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/* Electronic Shop Padina design tokens */
+@theme {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-navy-950: #0a1426;
+  --color-navy-900: #0f1b33;
+  --color-navy-800: #17264a;
+  --color-navy-700: #22335e;
+  --color-navy-600: #34467a;
+
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #b9d5fe;
+  --color-brand-500: #2b74e4;
+  --color-brand-600: #1d5fd1;
+  --color-brand-700: #1a4ca9;
+
+  --color-success-50: #ecfdf3;
+  --color-success-600: #0e8a3e;
+  --color-success-700: #067032;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #d92d2d;
+  --color-danger-700: #b42318;
+  --color-warning-50: #fff7ed;
+  --color-warning-600: #dd6b10;
+  --color-warning-700: #b54708;
+
+  --color-surface: #ffffff;
+  --color-canvas: #f4f6fa;
+  --color-line: #e3e7ef;
+  --color-ink: #16202f;
+  --color-ink-2: #566275;
+  --color-ink-3: #8a94a6;
+
+  /* Chart palette (validated categorical order) */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+  --color-grid: #e7e7e7;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

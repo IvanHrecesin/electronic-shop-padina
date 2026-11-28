@@ -1,0 +1,261 @@
+{
+  "yes": "Yes",
+  "no": "No",
+  "nav": {
+    "label": "Main navigation",
+    "open": "Open menu",
+    "groups": {
+      "main": "Sales",
+      "catalog": "Catalog",
+      "stock": "Stock & purchasing",
+      "after": "Customers & support",
+      "admin": "Administration"
+    },
+    "dashboard": "Dashboard",
+    "pos": "POS / New sale",
+    "sales": "Sales",
+    "fiscal": "Fiscal receipts",
+    "products": "Products",
+    "categories": "Categories",
+    "brands": "Brands",
+    "inventory": "Inventory",
+    "serials": "Serial numbers",
+    "purchases": "Purchases",
+    "suppliers": "Suppliers",
+    "customers": "Customers",
+    "deliveries": "Deliveries",
+    "warranties": "Warranties",
+    "service": "Service & repairs",
+    "employees": "Employees",
+    "cash": "Cash register",
+    "finance": "Finance",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "planned": {
+    "badge": "Phase {{phase}}",
+    "badgeTitle": "This module is delivered in phase {{phase}}",
+    "description": "This module is not active yet.",
+    "title": "Scheduled for development phase {{phase}}",
+    "text": "The module is part of the system architecture and its database structure is already prepared, but the functionality has not been delivered yet. Until then there are no actions here, so it is never mistaken for a finished module.",
+    "scopeTitle": "Planned scope",
+    "dataNote": "All data will come exclusively from the database – no demo or invented values.",
+    "scope": {
+      "pos": ["Barcode scanning and search", "Cart, quantities and discounts", "Serial number selection", "Split payments", "Idempotent sale completion", "Fiscalization through an approved PFR"],
+      "sales": ["Sales history", "Receipt details", "Refunds", "Reprints"],
+      "fiscal": ["Sale, refund and advance receipts", "Fiscal device status (L-PFR / V-PFR)", "QR verification", "Fiscal event log"],
+      "inventory": ["Stock per warehouse", "Warehouse transfers", "Counts and adjustments with documents", "Reservations"],
+      "serials": ["Tracking of every physical unit", "Statuses from receipt to delivery", "Double-sale prevention"],
+      "purchases": ["Purchase orders", "Goods receiving and partial receiving", "Serial number registration", "Purchase returns"],
+      "suppliers": ["Supplier records", "Supplier price lists", "Purchase history", "Outstanding balances"],
+      "customers": ["Individuals and businesses", "Purchase history", "Customer warranties and service", "Personal data protection"],
+      "deliveries": ["Delivery calendar", "Vehicle and driver planning", "Proof of delivery", "Delivery note (PDF)"],
+      "warranties": ["Warranty certificate (PDF)", "Serial number lookup", "Expiry notifications", "Claims"],
+      "service": ["Repair intake", "Service partners", "Repair statuses", "Warranty claims"],
+      "employees": ["Employee records", "Roles and permissions", "Location restrictions"],
+      "cash": ["Register opening and closing", "Shifts", "Expected vs counted cash", "Shift report"],
+      "finance": ["Expenses", "Cash flow", "Payment reconciliation"],
+      "reports": ["Sales, inventory, finance", "Warranties and deliveries", "CSV, Excel and PDF export"]
+    }
+  },
+  "header": {
+    "search": "Search products, codes or barcodes…",
+    "account": "My account",
+    "logout": "Sign out"
+  },
+  "roles": {
+    "SUPER_ADMIN": "Super Administrator",
+    "ADMIN": "Administrator",
+    "MANAGER": "Manager",
+    "CASHIER": "Cashier",
+    "WAREHOUSE": "Warehouse Operator",
+    "SALES_REP": "Sales Representative",
+    "ACCOUNTANT": "Accountant",
+    "DELIVERY": "Delivery Employee",
+    "SERVICE": "Service Employee"
+  },
+  "language": {
+    "label": "Interface language",
+    "sr": "Srpski",
+    "en": "English"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "archive": "Archive",
+    "restore": "Restore"
+  },
+  "table": {
+    "showing": "{{from}}–{{to}} of {{total}}",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Sign in with your business account.",
+    "email": "E-mail address",
+    "password": "Password",
+    "submit": "Sign in",
+    "securityNote": "Access is protected. After 5 failed attempts the account is temporarily locked for 15 minutes.",
+    "heroTitle": "White goods and electronics – all in one place.",
+    "heroText": "POS, fiscalization, serial-tracked inventory, warranties, deliveries and service for Electronic Shop Padina.",
+    "features": {
+      "pos": "Fast POS",
+      "fiscal": "Fiscalization",
+      "serials": "Serial numbers",
+      "warranty": "Warranty & service"
+    }
+  },
+  "validation": {
+    "required": "Required field",
+    "email": "Invalid e-mail address",
+    "min2": "At least 2 characters",
+    "number": "Enter a valid number",
+    "positiveNumber": "Enter an amount greater than zero",
+    "integer": "Enter a whole number",
+    "sku": "Letters, digits and . _ - / are allowed",
+    "ean": "Invalid barcode (check digit)"
+  },
+  "errors": {
+    "loadFailed": "Data could not be loaded. Please try again."
+  },
+  "errorsPage": {
+    "notFound": "Page not found",
+    "notFoundText": "The address you opened does not exist.",
+    "forbidden": "Access denied",
+    "forbiddenText": "Your role does not have permission for this area. Contact an administrator.",
+    "home": "Go to dashboard"
+  },
+  "apiErrors": {
+    "ThrottlerException": "Too many requests. Wait a moment and try again.",
+    "errors": {
+      "internal": "A server error occurred. Please try again.",
+      "network": "The server is unreachable. Check your connection.",
+      "notFound": "The requested record does not exist.",
+      "referenced": "The record is linked to other data and cannot be changed."
+    },
+    "auth": {
+      "missingToken": "Sign-in required.",
+      "invalidToken": "Session is not valid. Please sign in again.",
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "forbidden": "You do not have permission for this action.",
+      "invalidCredentials": "Wrong e-mail address or password.",
+      "accountDisabled": "The account is disabled.",
+      "accountLocked": "The account is temporarily locked after several failed sign-ins. Try again in 15 minutes.",
+      "wrongCurrentPassword": "The current password is incorrect."
+    },
+    "validation": {
+      "failed": "The data is not valid. Check the highlighted fields.",
+      "duplicate": "A record with the same data already exists.",
+      "codeExists": "The code is already in use.",
+      "emailExists": "A user with this e-mail address already exists.",
+      "locationNotFound": "Location does not exist.",
+      "imageType": "Only JPG, PNG and WEBP images are allowed.",
+      "fileRequired": "Choose a file.",
+      "eanChecksum": "The barcode has an invalid check digit.",
+      "passwordWeak": "The password needs at least 10 characters, upper and lower case letters and a digit."
+    },
+    "products": {
+      "notFound": "Product does not exist.",
+      "barcodeNotFound": "No product has this code.",
+      "compareMin": "Select at least two products.",
+      "skuExists": "The SKU is already in use.",
+      "eanExists": "Another product already has this EAN barcode.",
+      "hasStock": "The product has stock and cannot be deleted.",
+      "hasActiveSerials": "There are active serial-numbered units of this product.",
+      "discountNotLower": "The discounted price must be lower than the retail price.",
+      "taxNotFound": "The tax category does not exist or is inactive."
+    },
+    "categories": {
+      "notFound": "Category does not exist.",
+      "archived": "The category is archived.",
+      "cycle": "A category cannot be its own subcategory.",
+      "hasActiveChildren": "Archive the subcategories first.",
+      "hasActiveProducts": "The category contains active products.",
+      "parentArchived": "The parent category is archived."
+    },
+    "attributes": {
+      "invalid": "The technical specifications are not valid.",
+      "inUse": "The specification is used by products and cannot be deleted.",
+      "inUseTypeChange": "The code and type of a specification in use cannot be changed.",
+      "optionsRequired": "Enter at least one option."
+    },
+    "brands": {
+      "notFound": "Brand does not exist.",
+      "exists": "A brand with this name already exists.",
+      "hasActiveProducts": "The brand has active products."
+    },
+    "suppliers": {
+      "notFound": "Supplier does not exist."
+    },
+    "users": {
+      "cannotDisableSelf": "You cannot disable your own account.",
+      "invalidRole": "The selected role does not exist."
+    }
+  },
+  "paymentMethods": {
+    "OTHER": "Other cashless",
+    "CASH": "Cash",
+    "CARD": "Payment card",
+    "CHECK": "Cheque",
+    "WIRE_TRANSFER": "Bank transfer",
+    "VOUCHER": "Voucher",
+    "MOBILE_MONEY": "Instant payment"
+  },
+  "saleStatus": {
+    "DRAFT": "Draft",
+    "PENDING_FISCAL": "Awaiting fiscalization",
+    "COMPLETED": "Completed",
+    "FISCAL_FAILED": "Fiscalization failed",
+    "CANCELLED": "Cancelled"
+  },
+  "deliveryStatus": {
+    "AWAITING_SCHEDULING": "Awaiting scheduling",
+    "SCHEDULED": "Scheduled",
+    "CONFIRMED": "Confirmed",
+    "PREPARED": "Prepared",
+    "OUT_FOR_DELIVERY": "Out for delivery",
+    "DELIVERED": "Delivered",
+    "FAILED": "Delivery failed",
+    "RETURNED": "Returned"
+  },
+  "serviceStatus": {
+    "NEW": "New request",
+    "SUBMITTED_TO_SERVICE": "Submitted to service",
+    "AWAITING_INSPECTION": "Awaiting inspection",
+    "AWAITING_PARTS": "Awaiting spare parts",
+    "UNDER_REPAIR": "Under repair",
+    "REPAIRED": "Repaired",
+    "RETURNED_TO_CUSTOMER": "Returned to customer",
+    "REJECTED": "Rejected",
+    "CLOSED": "Closed"
+  },
+  "serialStatus": {
+    "IN_STOCK": "In stock",
+    "RESERVED": "Reserved",
+    "SOLD": "Sold",
+    "AWAITING_DELIVERY": "Awaiting delivery",
+    "DELIVERED": "Delivered",
+    "RETURNED": "Returned",
+    "IN_SERVICE": "In service",
+    "REPAIRED": "Repaired",
+    "WRITTEN_OFF": "Written off"
+  },
+  "movementType": {
+    "OPENING_BALANCE": "Opening balance",
+    "GOODS_RECEIPT": "Goods receipt",
+    "SALE": "Sale",
+    "SALE_RETURN": "Customer return",
+    "TRANSFER_OUT": "Transfer – out",
+    "TRANSFER_IN": "Transfer – in",
+    "ADJUSTMENT_IN": "Adjustment – surplus",
+    "ADJUSTMENT_OUT": "Adjustment – shortage",
+    "INVENTORY_COUNT": "Inventory count",
+    "WRITE_OFF": "Write-off",
+    "PURCHASE_RETURN": "Return to supplier"
+  }
+}

@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets - NEVER commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+certificates/
+security-elements/
+
+# Uploaded files (may contain customer documents)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Databases / dumps - NEVER commit
+*.sql.gz
+*.dump
+*.backup
+backups/
+pgdata/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test output
+playwright-report/
+test-results/
+
+# Local assistant/editor tooling notes
+CLAUDE.md
+Claude.md.txt
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json

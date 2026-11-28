@@ -1,0 +1,9 @@
+{
+    "cart":  "Cart",
+    "serial":  "Serial number",
+    "customer":  "Customer",
+    "total":  "Total",
+    "discount":  "Discount",
+    "title":  "POS / New sale",
+    "pay":  "Charge"
+}

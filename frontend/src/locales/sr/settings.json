@@ -1,0 +1,130 @@
+{
+  "title": "Podešavanja",
+  "subtitle": "Podaci o firmi, lokacije, porezi, korisnici i lični nalog.",
+  "saved": "Podešavanja su sačuvana",
+  "active": "Aktivno",
+  "inactive": "Neaktivno",
+  "tabs": {
+    "company": "Firma",
+    "general": "Opšte",
+    "locations": "Lokacije i magacini",
+    "tax": "PDV kategorije",
+    "users": "Korisnici",
+    "account": "Moj nalog"
+  },
+  "company": {
+    "title": "Podaci o firmi",
+    "subtitle": "Prikazuju se na računima, garantnim listovima i otpremnicama.",
+    "fields": {
+      "name": "Naziv",
+      "legalName": "Pun poslovni naziv",
+      "pib": "PIB",
+      "registrationNumber": "Matični broj",
+      "activityCode": "Šifra delatnosti",
+      "address": "Adresa",
+      "city": "Mesto",
+      "postalCode": "Poštanski broj",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "website": "Veb sajt",
+      "bankAccount": "Tekući račun"
+    },
+    "pibInvalid": "PIB ima tačno 9 cifara",
+    "mbInvalid": "Matični broj ima tačno 8 cifara",
+    "logo": "Logo",
+    "logoHint": "Prikazuje se u meniju i na dokumentima.",
+    "uploadLogo": "Otpremi logo",
+    "legalNote": "Sistem ne izmišlja pravne podatke firme – unesite ih prema rešenju o registraciji."
+  },
+  "general": {
+    "title": "Opšta podešavanja",
+    "defaultLanguage": "Podrazumevani jezik",
+    "costingMethod": "Metod obračuna nabavne vrednosti",
+    "costingHint": "Koristi se pri prijemu robe i obračunu dobiti.",
+    "costing": {
+      "WEIGHTED_AVERAGE": "Prosečna ponderisana cena",
+      "FIFO": "FIFO"
+    },
+    "defaultWarranty": "Podrazumevani garantni rok (meseci)",
+    "warrantyHint": "Opciono. Unosi se samo na osnovu važećih garantnih uslova.",
+    "maxDiscount": "Maksimalni popust bez odobrenja (%)",
+    "maxDiscountHint": "Veći popust zahteva dozvolu „sales.discount”.",
+    "receiptFooter": "Tekst u podnožju računa",
+    "lowStockAlerts": "Obaveštenja o niskim zalihama"
+  },
+  "locations": {
+    "title": "Poslovne lokacije",
+    "subtitle": "Prodajni objekti firme.",
+    "new": "Nova lokacija",
+    "edit": "Izmena lokacije",
+    "code": "Šifra",
+    "name": "Naziv",
+    "city": "Mesto"
+  },
+  "warehouses": {
+    "title": "Magacini",
+    "subtitle": "Mesta na kojima se vode zalihe.",
+    "new": "Novi magacin",
+    "edit": "Izmena magacina",
+    "type": "Tip",
+    "location": "Lokacija",
+    "default": "Podrazumevani",
+    "types": {
+      "STORE": "Prodavnica",
+      "CENTRAL": "Centralni magacin",
+      "SERVICE": "Servisni",
+      "TRANSIT": "Tranzitni"
+    }
+  },
+  "tax": {
+    "title": "PDV kategorije",
+    "subtitle": "Poreske stope i fiskalne oznake.",
+    "warning": "Poreske oznake moraju odgovarati oznakama koje vraća vaš odobreni PFR (L-PFR/V-PFR). Proverite ih pre prve fiskalizacije.",
+    "new": "Nova kategorija",
+    "edit": "Izmena kategorije",
+    "label": "Fiskalna oznaka",
+    "labelHint": "Npr. Ђ ili Е, prema PFR-u",
+    "code": "Šifra",
+    "name": "Naziv",
+    "rate": "Stopa (%)",
+    "default": "Podrazumevana"
+  },
+  "users": {
+    "title": "Korisnici",
+    "subtitle": "Nalozi zaposlenih, uloge i pristup po lokacijama.",
+    "new": "Novi korisnik",
+    "edit": "Izmena korisnika",
+    "empty": "Nema korisnika",
+    "name": "Ime i prezime",
+    "firstName": "Ime",
+    "lastName": "Prezime",
+    "email": "E-mail",
+    "roles": "Uloge",
+    "locations": "Lokacije",
+    "locationsHint": "Bez izbora korisnik ima pristup svim lokacijama.",
+    "allLocations": "Sve lokacije",
+    "lastLogin": "Poslednja prijava",
+    "disabled": "Deaktiviran",
+    "locked": "Zaključan",
+    "password": "Lozinka",
+    "resetPassword": "Nova lozinka (opciono)",
+    "passwordHint": "Najmanje 10 karaktera, veliko i malo slovo i broj.",
+    "passwordWeak": "Lozinka nije dovoljno jaka",
+    "permissionCount_one": "{{count}} dozvola",
+    "permissionCount_few": "{{count}} dozvole",
+    "permissionCount_other": "{{count}} dozvola",
+    "activeAccount": "Nalog je aktivan"
+  },
+  "account": {
+    "profile": "Profil",
+    "permissions": "Dozvole",
+    "languageNote": "Jezik interfejsa menjate u zaglavlju. Izbor se pamti za vaš nalog i ne menja fiskalne, pravne ni finansijske podatke.",
+    "changePassword": "Promena lozinke",
+    "changePasswordHint": "Posle promene bićete odjavljeni sa ostalih uređaja.",
+    "currentPassword": "Trenutna lozinka",
+    "newPassword": "Nova lozinka",
+    "confirmPassword": "Potvrda nove lozinke",
+    "mismatch": "Lozinke se ne poklapaju",
+    "passwordChanged": "Lozinka je promenjena"
+  }
+}

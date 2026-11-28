@@ -1,0 +1,129 @@
+{
+  "title": "Settings",
+  "subtitle": "Company data, locations, taxes, users and your account.",
+  "saved": "Settings saved",
+  "active": "Active",
+  "inactive": "Inactive",
+  "tabs": {
+    "company": "Company",
+    "general": "General",
+    "locations": "Locations & warehouses",
+    "tax": "VAT categories",
+    "users": "Users",
+    "account": "My account"
+  },
+  "company": {
+    "title": "Company details",
+    "subtitle": "Shown on receipts, warranty certificates and delivery notes.",
+    "fields": {
+      "name": "Name",
+      "legalName": "Full legal name",
+      "pib": "Tax ID (PIB)",
+      "registrationNumber": "Registration number",
+      "activityCode": "Activity code",
+      "address": "Address",
+      "city": "City",
+      "postalCode": "Postal code",
+      "phone": "Phone",
+      "email": "E-mail",
+      "website": "Website",
+      "bankAccount": "Bank account"
+    },
+    "pibInvalid": "The PIB has exactly 9 digits",
+    "mbInvalid": "The registration number has exactly 8 digits",
+    "logo": "Logo",
+    "logoHint": "Shown in the menu and on documents.",
+    "uploadLogo": "Upload logo",
+    "legalNote": "The system never invents company legal data – enter it from your registration documents."
+  },
+  "general": {
+    "title": "General settings",
+    "defaultLanguage": "Default language",
+    "costingMethod": "Inventory costing method",
+    "costingHint": "Used for goods receipts and profit calculation.",
+    "costing": {
+      "WEIGHTED_AVERAGE": "Weighted average cost",
+      "FIFO": "FIFO"
+    },
+    "defaultWarranty": "Default warranty period (months)",
+    "warrantyHint": "Optional. Enter only based on applicable warranty terms.",
+    "maxDiscount": "Maximum discount without approval (%)",
+    "maxDiscountHint": "A larger discount requires the “sales.discount” permission.",
+    "receiptFooter": "Receipt footer text",
+    "lowStockAlerts": "Low-stock notifications"
+  },
+  "locations": {
+    "title": "Business locations",
+    "subtitle": "The company's retail premises.",
+    "new": "New location",
+    "edit": "Edit location",
+    "code": "Code",
+    "name": "Name",
+    "city": "City"
+  },
+  "warehouses": {
+    "title": "Warehouses",
+    "subtitle": "Places where stock is kept.",
+    "new": "New warehouse",
+    "edit": "Edit warehouse",
+    "type": "Type",
+    "location": "Location",
+    "default": "Default",
+    "types": {
+      "STORE": "Store",
+      "CENTRAL": "Central warehouse",
+      "SERVICE": "Service",
+      "TRANSIT": "Transit"
+    }
+  },
+  "tax": {
+    "title": "VAT categories",
+    "subtitle": "Tax rates and fiscal labels.",
+    "warning": "Tax labels must match the labels returned by your approved PFR (L-PFR/V-PFR). Verify them before the first fiscal receipt.",
+    "new": "New category",
+    "edit": "Edit category",
+    "label": "Fiscal label",
+    "labelHint": "E.g. Ђ or Е, as on the PFR",
+    "code": "Code",
+    "name": "Name",
+    "rate": "Rate (%)",
+    "default": "Default"
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Employee accounts, roles and location access.",
+    "new": "New user",
+    "edit": "Edit user",
+    "empty": "No users",
+    "name": "Full name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "E-mail",
+    "roles": "Roles",
+    "locations": "Locations",
+    "locationsHint": "With no selection the user can access all locations.",
+    "allLocations": "All locations",
+    "lastLogin": "Last sign-in",
+    "disabled": "Disabled",
+    "locked": "Locked",
+    "password": "Password",
+    "resetPassword": "New password (optional)",
+    "passwordHint": "At least 10 characters, upper and lower case letters and a digit.",
+    "passwordWeak": "The password is not strong enough",
+    "permissionCount_one": "{{count}} permission",
+    "permissionCount_other": "{{count}} permissions",
+    "activeAccount": "Account is active"
+  },
+  "account": {
+    "profile": "Profile",
+    "permissions": "Permissions",
+    "languageNote": "Change the interface language in the header. It is saved for your account and never changes fiscal, legal or financial data.",
+    "changePassword": "Change password",
+    "changePasswordHint": "After the change you will be signed out on other devices.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "mismatch": "Passwords do not match",
+    "passwordChanged": "Password changed"
+  }
+}

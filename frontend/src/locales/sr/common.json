@@ -1,0 +1,261 @@
+{
+  "yes": "Da",
+  "no": "Ne",
+  "nav": {
+    "label": "Glavna navigacija",
+    "open": "Otvori meni",
+    "groups": {
+      "main": "Prodaja",
+      "catalog": "Katalog",
+      "stock": "Zalihe i nabavka",
+      "after": "Kupci i podrška",
+      "admin": "Administracija"
+    },
+    "dashboard": "Kontrolna tabla",
+    "pos": "Kasa / Nova prodaja",
+    "sales": "Prodaje",
+    "fiscal": "Fiskalni računi",
+    "products": "Proizvodi",
+    "categories": "Kategorije",
+    "brands": "Brendovi",
+    "inventory": "Zalihe",
+    "serials": "Serijski brojevi",
+    "purchases": "Nabavka",
+    "suppliers": "Dobavljači",
+    "customers": "Kupci",
+    "deliveries": "Isporuke",
+    "warranties": "Garancije",
+    "service": "Servis i popravke",
+    "employees": "Zaposleni",
+    "cash": "Kasa i smene",
+    "finance": "Finansije",
+    "reports": "Izveštaji",
+    "settings": "Podešavanja"
+  },
+  "planned": {
+    "badge": "Faza {{phase}}",
+    "badgeTitle": "Modul se isporučuje u fazi {{phase}}",
+    "description": "Ovaj modul još nije aktivan.",
+    "title": "Planirano za razvojnu fazu {{phase}}",
+    "text": "Modul je deo arhitekture sistema i struktura baze je već pripremljena, ali funkcionalnost još nije isporučena. Do tada ovde nema akcija kako se ne bi stvorio utisak da je modul završen.",
+    "scopeTitle": "Planirani obim",
+    "dataNote": "Svi podaci će dolaziti isključivo iz baze podataka – bez demo ili izmišljenih vrednosti.",
+    "scope": {
+      "pos": ["Skeniranje barkoda i pretraga", "Korpa, količine i popusti", "Izbor serijskih brojeva", "Podeljena plaćanja", "Idempotentno završavanje prodaje", "Fiskalizacija preko odobrenog PFR-a"],
+      "sales": ["Istorija prodaja", "Detalji računa", "Refundacije", "Ponovna štampa"],
+      "fiscal": ["Promet, refundacija, avans", "Status fiskalnog uređaja (L-PFR / V-PFR)", "QR verifikacija", "Dnevnik fiskalnih događaja"],
+      "inventory": ["Stanje po magacinima", "Prenosi između magacina", "Popis i korekcije sa dokumentima", "Rezervacije"],
+      "serials": ["Praćenje svakog fizičkog uređaja", "Statusi od prijema do isporuke", "Zabrana dvostruke prodaje"],
+      "purchases": ["Narudžbenice", "Prijem robe i delimičan prijem", "Unos serijskih brojeva", "Povrat dobavljaču"],
+      "suppliers": ["Evidencija dobavljača", "Cenovnici dobavljača", "Istorija nabavki", "Otvorene obaveze"],
+      "customers": ["Fizička i pravna lica", "Istorija kupovina", "Garancije i servisi kupca", "Zaštita podataka o ličnosti"],
+      "deliveries": ["Kalendar isporuka", "Raspored vozila i vozača", "Potvrda prijema", "Otpremnica (PDF)"],
+      "warranties": ["Garantni list (PDF)", "Pretraga po serijskom broju", "Obaveštenja o isteku", "Reklamacije"],
+      "service": ["Prijem uređaja na servis", "Servisni partneri", "Statusi popravke", "Garantne reklamacije"],
+      "employees": ["Evidencija zaposlenih", "Uloge i dozvole", "Ograničenje po lokaciji"],
+      "cash": ["Otvaranje i zatvaranje kase", "Smene", "Očekivano i prebrojano stanje", "Izveštaj smene"],
+      "finance": ["Troškovi", "Novčani tokovi", "Usaglašavanje plaćanja"],
+      "reports": ["Prodaja, zalihe, finansije", "Garancije i isporuke", "Izvoz CSV, Excel i PDF"]
+    }
+  },
+  "header": {
+    "search": "Pretraga proizvoda, šifre ili barkoda…",
+    "account": "Moj nalog",
+    "logout": "Odjava"
+  },
+  "roles": {
+    "SUPER_ADMIN": "Super administrator",
+    "ADMIN": "Administrator",
+    "MANAGER": "Menadžer",
+    "CASHIER": "Kasir",
+    "WAREHOUSE": "Magacioner",
+    "SALES_REP": "Prodavac",
+    "ACCOUNTANT": "Knjigovođa",
+    "DELIVERY": "Dostavljač",
+    "SERVICE": "Serviser"
+  },
+  "language": {
+    "label": "Jezik interfejsa",
+    "sr": "Srpski",
+    "en": "English"
+  },
+  "actions": {
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "confirm": "Potvrdi",
+    "close": "Zatvori",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "archive": "Arhiviraj",
+    "restore": "Vrati iz arhive"
+  },
+  "table": {
+    "showing": "{{from}}–{{to}} od {{total}}",
+    "previous": "Prethodna strana",
+    "next": "Sledeća strana"
+  },
+  "login": {
+    "title": "Prijava",
+    "subtitle": "Prijavite se svojim poslovnim nalogom.",
+    "email": "E-mail adresa",
+    "password": "Lozinka",
+    "submit": "Prijavi se",
+    "securityNote": "Pristup je zaštićen. Posle 5 neuspešnih pokušaja nalog se privremeno zaključava na 15 minuta.",
+    "heroTitle": "Bela tehnika i elektronika – sve na jednom mestu.",
+    "heroText": "Kasa, fiskalizacija, zalihe sa serijskim brojevima, garancije, isporuke i servis za Electronic Shop Padina.",
+    "features": {
+      "pos": "Brza kasa",
+      "fiscal": "Fiskalizacija",
+      "serials": "Serijski brojevi",
+      "warranty": "Garancije i servis"
+    }
+  },
+  "validation": {
+    "required": "Obavezno polje",
+    "email": "Neispravna e-mail adresa",
+    "min2": "Najmanje 2 karaktera",
+    "number": "Unesite ispravan broj",
+    "positiveNumber": "Unesite iznos veći od nule",
+    "integer": "Unesite ceo broj",
+    "sku": "Dozvoljena su slova, brojevi i znakovi . _ - /",
+    "ean": "Neispravan barkod (kontrolna cifra)"
+  },
+  "errors": {
+    "loadFailed": "Podaci nisu mogli da se učitaju. Pokušajte ponovo."
+  },
+  "errorsPage": {
+    "notFound": "Stranica nije pronađena",
+    "notFoundText": "Adresa koju ste otvorili ne postoji.",
+    "forbidden": "Nemate pristup",
+    "forbiddenText": "Vaša uloga nema dozvolu za ovaj deo sistema. Obratite se administratoru.",
+    "home": "Na kontrolnu tablu"
+  },
+  "apiErrors": {
+    "ThrottlerException": "Previše zahteva. Sačekajte trenutak i pokušajte ponovo.",
+    "errors": {
+      "internal": "Došlo je do greške na serveru. Pokušajte ponovo.",
+      "network": "Server nije dostupan. Proverite vezu.",
+      "notFound": "Traženi zapis ne postoji.",
+      "referenced": "Zapis je povezan sa drugim podacima i ne može se izmeniti."
+    },
+    "auth": {
+      "missingToken": "Potrebna je prijava.",
+      "invalidToken": "Sesija nije važeća. Prijavite se ponovo.",
+      "sessionExpired": "Sesija je istekla. Prijavite se ponovo.",
+      "forbidden": "Nemate dozvolu za ovu radnju.",
+      "invalidCredentials": "Pogrešna e-mail adresa ili lozinka.",
+      "accountDisabled": "Nalog je deaktiviran.",
+      "accountLocked": "Nalog je privremeno zaključan zbog više neuspešnih prijava. Pokušajte za 15 minuta.",
+      "wrongCurrentPassword": "Trenutna lozinka nije ispravna."
+    },
+    "validation": {
+      "failed": "Podaci nisu ispravni. Proverite označena polja.",
+      "duplicate": "Zapis sa istim podacima već postoji.",
+      "codeExists": "Šifra je već u upotrebi.",
+      "emailExists": "Korisnik sa ovom e-mail adresom već postoji.",
+      "locationNotFound": "Lokacija ne postoji.",
+      "imageType": "Dozvoljene su samo JPG, PNG i WEBP slike.",
+      "fileRequired": "Izaberite datoteku.",
+      "eanChecksum": "Barkod nema ispravnu kontrolnu cifru.",
+      "passwordWeak": "Lozinka mora imati najmanje 10 karaktera, veliko i malo slovo i broj."
+    },
+    "products": {
+      "notFound": "Proizvod ne postoji.",
+      "barcodeNotFound": "Nijedan proizvod nema ovaj kod.",
+      "compareMin": "Izaberite najmanje dva proizvoda.",
+      "skuExists": "Šifra (SKU) je već u upotrebi.",
+      "eanExists": "Drugi proizvod već ima ovaj EAN barkod.",
+      "hasStock": "Proizvod ima stanje na zalihama i ne može se obrisati.",
+      "hasActiveSerials": "Postoje aktivni uređaji sa serijskim brojem za ovaj proizvod.",
+      "discountNotLower": "Akcijska cena mora biti niža od maloprodajne.",
+      "taxNotFound": "Poreska kategorija ne postoji ili nije aktivna."
+    },
+    "categories": {
+      "notFound": "Kategorija ne postoji.",
+      "archived": "Kategorija je arhivirana.",
+      "cycle": "Kategorija ne može biti podkategorija sama sebi.",
+      "hasActiveChildren": "Prvo arhivirajte podkategorije.",
+      "hasActiveProducts": "Kategorija sadrži aktivne proizvode.",
+      "parentArchived": "Nadređena kategorija je arhivirana."
+    },
+    "attributes": {
+      "invalid": "Tehničke specifikacije nisu ispravne.",
+      "inUse": "Specifikacija je u upotrebi kod proizvoda i ne može se obrisati.",
+      "inUseTypeChange": "Šifra i tip specifikacije koja je u upotrebi ne mogu se menjati.",
+      "optionsRequired": "Unesite bar jednu opciju."
+    },
+    "brands": {
+      "notFound": "Brend ne postoji.",
+      "exists": "Brend sa ovim nazivom već postoji.",
+      "hasActiveProducts": "Brend ima aktivne proizvode."
+    },
+    "suppliers": {
+      "notFound": "Dobavljač ne postoji."
+    },
+    "users": {
+      "cannotDisableSelf": "Ne možete deaktivirati sopstveni nalog.",
+      "invalidRole": "Izabrana uloga ne postoji."
+    }
+  },
+  "paymentMethods": {
+    "OTHER": "Drugo bezgotovinsko",
+    "CASH": "Gotovina",
+    "CARD": "Platna kartica",
+    "CHECK": "Ček",
+    "WIRE_TRANSFER": "Prenos na račun",
+    "VOUCHER": "Vaučer",
+    "MOBILE_MONEY": "Instant plaćanje"
+  },
+  "saleStatus": {
+    "DRAFT": "U pripremi",
+    "PENDING_FISCAL": "Čeka fiskalizaciju",
+    "COMPLETED": "Završeno",
+    "FISCAL_FAILED": "Fiskalizacija neuspešna",
+    "CANCELLED": "Stornirano"
+  },
+  "deliveryStatus": {
+    "AWAITING_SCHEDULING": "Čeka zakazivanje",
+    "SCHEDULED": "Zakazano",
+    "CONFIRMED": "Potvrđeno",
+    "PREPARED": "Pripremljeno",
+    "OUT_FOR_DELIVERY": "Na isporuci",
+    "DELIVERED": "Isporučeno",
+    "FAILED": "Neuspešna isporuka",
+    "RETURNED": "Vraćeno"
+  },
+  "serviceStatus": {
+    "NEW": "Novi zahtev",
+    "SUBMITTED_TO_SERVICE": "Predato servisu",
+    "AWAITING_INSPECTION": "Čeka dijagnostiku",
+    "AWAITING_PARTS": "Čeka delove",
+    "UNDER_REPAIR": "Na popravci",
+    "REPAIRED": "Popravljeno",
+    "RETURNED_TO_CUSTOMER": "Vraćeno kupcu",
+    "REJECTED": "Odbijeno",
+    "CLOSED": "Zatvoreno"
+  },
+  "serialStatus": {
+    "IN_STOCK": "Na stanju",
+    "RESERVED": "Rezervisano",
+    "SOLD": "Prodato",
+    "AWAITING_DELIVERY": "Čeka isporuku",
+    "DELIVERED": "Isporučeno",
+    "RETURNED": "Vraćeno",
+    "IN_SERVICE": "Na servisu",
+    "REPAIRED": "Popravljeno",
+    "WRITTEN_OFF": "Otpisano"
+  },
+  "movementType": {
+    "OPENING_BALANCE": "Početno stanje",
+    "GOODS_RECEIPT": "Prijem robe",
+    "SALE": "Prodaja",
+    "SALE_RETURN": "Povrat od kupca",
+    "TRANSFER_OUT": "Prenos – izlaz",
+    "TRANSFER_IN": "Prenos – ulaz",
+    "ADJUSTMENT_IN": "Korekcija – višak",
+    "ADJUSTMENT_OUT": "Korekcija – manjak",
+    "INVENTORY_COUNT": "Popis",
+    "WRITE_OFF": "Otpis",
+    "PURCHASE_RETURN": "Povrat dobavljaču"
+  }
+}

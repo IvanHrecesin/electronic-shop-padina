@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "DB: start (Docker)", "type": "shell", "command": "npm run db:up", "problemMatcher": [] },
+    { "label": "DB: migrate", "type": "shell", "command": "npm run db:migrate", "problemMatcher": [] },
+    { "label": "DB: seed", "type": "shell", "command": "npm run db:seed", "problemMatcher": [] },
+    { "label": "Dev: API + web", "type": "shell", "command": "npm run dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Test: all", "type": "shell", "command": "npm test", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Test: API e2e", "type": "shell", "command": "npm run test:e2e", "group": "test", "problemMatcher": [] },
+    { "label": "Typecheck", "type": "shell", "command": "npm run typecheck", "problemMatcher": ["$tsc"] }
+  ]
+}
